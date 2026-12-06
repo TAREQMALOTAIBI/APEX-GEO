@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  @apply bg-[#080808] text-[#e0e0e0] antialiased font-sans;
+}
+
+.markdown-body {
+  @apply space-y-4 text-zinc-300 text-xs leading-relaxed;
+}
+
+.markdown-body h2 {
+  @apply text-sm font-bold uppercase tracking-widest text-zinc-300 mt-8 mb-4 border-b border-zinc-800 pb-2 flex items-center gap-2;
+}
+
+.markdown-body h3 {
+  @apply text-xs font-bold uppercase tracking-widest text-zinc-400 mt-6 mb-2;
+}
+
+.markdown-body h4 {
+  @apply text-sm text-white mb-1 font-semibold;
+}
+
+.markdown-body p {
+  @apply leading-relaxed;
+}
+
+.markdown-body ul {
+  @apply list-none space-y-1 mt-2 text-zinc-300 text-xs ps-0;
+}
+
+.markdown-body ul li {
+  @apply relative ps-3;
+}
+
+.markdown-body ul li::before {
+  content: "•";
+  @apply absolute start-0 text-emerald-500 font-bold;
+}
+
+.markdown-body ol {
+  @apply list-decimal list-inside space-y-2 ml-4 text-zinc-300 text-xs;
+}
+
+.markdown-body strong {
+  @apply font-bold text-white;
+}
+
+.markdown-body code {
+  @apply font-mono text-[10px] bg-[#050505] border border-zinc-800 px-1.5 py-0.5 rounded text-emerald-400;
+}
+
+.markdown-body pre {
+  @apply bg-[#050505] border border-zinc-800 p-4 rounded overflow-x-auto my-4 text-[10px] text-emerald-400 font-mono leading-relaxed;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent border-0 p-0 text-emerald-400;
+}
+
+.markdown-body blockquote {
+  @apply bg-emerald-500/10 inline-block p-3 border-s-2 border-emerald-500 text-emerald-50 text-xs my-3 rounded-e;
+}
+
+.markdown-body table {
+  @apply w-full text-start border-collapse my-6 text-xs;
+}
+
+.markdown-body th {
+  @apply bg-[#0a0a0a] border border-zinc-800 px-4 py-2 font-bold text-white uppercase tracking-wider text-[10px];
+}
+
+.markdown-body td {
+  @apply border border-zinc-800 px-4 py-2 border-t-0 bg-[#050505];
+}

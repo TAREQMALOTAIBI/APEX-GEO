@@ -1,0 +1,6 @@
+{
+  "name": "APEX GEO Engine",
+  "description": "Elite Generative Engine Optimization Tool for digital strategic analysis and schema generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

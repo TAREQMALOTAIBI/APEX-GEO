@@ -1,11 +1,34 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Network, Activity, Loader2, Sparkles, Binary, ChevronLeft, Send, Database, CheckCircle, ArrowRight, Monitor, Code, Edit2, X, Check, Search } from 'lucide-react';
 import Markdown from 'react-markdown';
 import { cn } from './lib/utils';
 import LandingPage from './components/LandingPage';
+import LegalPage, { LegalPageType } from './components/LegalPage';
+
+const getLegalPageFromHash = (): LegalPageType | null => {
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  return hash === 'privacy' || hash === 'terms' ? hash : null;
+};
 
 export default function App() {
   const [currentView, setCurrentView] = useState<'landing' | 'app'>('landing');
+  const [legalPage, setLegalPage] = useState<LegalPageType | null>(getLegalPageFromHash);
+
+  useEffect(() => {
+    const onHashChange = () => setLegalPage(getLegalPageFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const openLegalPage = (type: LegalPageType) => {
+    window.location.hash = `/${type}`;
+  };
+
+  const closeLegalPage = () => {
+    history.pushState(null, '', window.location.pathname + window.location.search);
+    setLegalPage(null);
+    setCurrentView('landing');
+  };
   const [currentPlan, setCurrentPlan] = useState('بدون اشتراك نشط');
   const [prompt, setPrompt] = useState('');
   const [isComprehensiveAudit, setIsComprehensiveAudit] = useState(false);
@@ -119,10 +142,15 @@ export default function App() {
     }
   };
 
+  if (legalPage) {
+    return <LegalPage type={legalPage} onBack={closeLegalPage} onNavigate={openLegalPage} />;
+  }
+
   if (currentView === 'landing') {
     return (
-      <LandingPage 
-        onEnter={() => setCurrentView('app')} 
+      <LandingPage
+        onEnter={() => setCurrentView('app')}
+        onOpenLegal={openLegalPage}
         currentPlan={currentPlan}
         onPlanActivated={(planName) => setCurrentPlan(planName)}
       />

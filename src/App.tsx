@@ -3,7 +3,7 @@ import { Network, Activity, Loader2, Sparkles, Binary, ChevronLeft, Send, Databa
 import Markdown from 'react-markdown';
 import { cn } from './lib/utils';
 import LandingPage from './components/LandingPage';
-import LegalPage, { LegalPageType } from './components/LegalPage';
+import LegalPage, { LegalFooter, LegalPageType } from './components/LegalPage';
 
 const getLegalPageFromHash = (): LegalPageType | null => {
   const hash = window.location.hash.replace(/^#\/?/, '');
@@ -545,6 +545,7 @@ export default function App() {
         </div>
       </main>
 
+      <LegalFooter onNavigate={openLegalPage} />
     </div>
   );
 }

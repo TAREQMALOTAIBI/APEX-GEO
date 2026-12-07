@@ -31,6 +31,8 @@ export default function LandingPage({ onEnter, onOpenLegal, currentPlan, onPlanA
           <a href="#" className="hover:text-white transition-colors cursor-pointer">الرئيسية</a>
           <a href="#features-section" className="hover:text-white transition-colors cursor-pointer">المميزات</a>
           <button onClick={scrollToPricing} className="hover:text-emerald-400 transition-colors cursor-pointer bg-none border-none">الاشتراك مدى الحياة</button>
+          <a href="#/privacy" onClick={(e) => { e.preventDefault(); onOpenLegal('privacy'); }} className="hover:text-white transition-colors cursor-pointer">سياسة الخصوصية</a>
+          <a href="#/terms" onClick={(e) => { e.preventDefault(); onOpenLegal('terms'); }} className="hover:text-white transition-colors cursor-pointer">الشروط والأحكام</a>
         </nav>
 
         <div className="flex items-center gap-3">

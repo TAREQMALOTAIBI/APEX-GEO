@@ -286,12 +286,12 @@ export default function LegalPage({ type, onBack, onNavigate }: LegalPageProps) 
 export function LegalFooter({ onNavigate }: { onNavigate: (type: LegalPageType) => void }) {
   return (
     <footer className="w-full border-t border-zinc-800 bg-[#0c0c0c] mt-auto">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 py-6 flex max-sm:flex-col items-center justify-between gap-4 text-xs text-zinc-500">
-        <span>© {new Date().getFullYear()} {SITE_NAME}. جميع الحقوق محفوظة.</span>
-        <nav className="flex items-center gap-6">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 py-6 flex flex-col gap-6 text-xs text-zinc-500">
+        <nav className="flex flex-col items-start gap-3">
           <a href="#/privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="hover:text-emerald-400 transition-colors">سياسة الخصوصية</a>
           <a href="#/terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="hover:text-emerald-400 transition-colors">الشروط والأحكام</a>
         </nav>
+        <p className="text-center border-t border-zinc-800 pt-5">© {new Date().getFullYear()} {SITE_NAME}. جميع الحقوق محفوظة.</p>
       </div>
     </footer>
   );

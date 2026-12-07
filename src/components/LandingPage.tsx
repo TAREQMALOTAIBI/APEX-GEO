@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Database, ArrowLeft, Bot, Zap } from 'lucide-react';
 import PricingSection from './PricingSection';
+import FAQSection from './FAQSection';
 import { LegalFooter, LegalPageType } from './LegalPage';
 
 interface LandingPageProps {
@@ -31,6 +32,7 @@ export default function LandingPage({ onEnter, onOpenLegal, currentPlan, onPlanA
           <a href="#" className="hover:text-white transition-colors cursor-pointer">الرئيسية</a>
           <a href="#features-section" className="hover:text-white transition-colors cursor-pointer">المميزات</a>
           <button onClick={scrollToPricing} className="hover:text-emerald-400 transition-colors cursor-pointer bg-none border-none">الاشتراك مدى الحياة</button>
+          <button onClick={() => document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-white transition-colors cursor-pointer bg-none border-none">الأسئلة الشائعة</button>
           <a href="#/privacy" onClick={(e) => { e.preventDefault(); onOpenLegal('privacy'); }} className="hover:text-white transition-colors cursor-pointer">سياسة الخصوصية</a>
           <a href="#/terms" onClick={(e) => { e.preventDefault(); onOpenLegal('terms'); }} className="hover:text-white transition-colors cursor-pointer">الشروط والأحكام</a>
         </nav>
@@ -92,6 +94,8 @@ export default function LandingPage({ onEnter, onOpenLegal, currentPlan, onPlanA
 
       {/* Pricing Section Component */}
       <PricingSection currentPlan={currentPlan} onPlanActivated={onPlanActivated} />
+
+      <FAQSection />
 
       <LegalFooter onNavigate={onOpenLegal} />
     </div>

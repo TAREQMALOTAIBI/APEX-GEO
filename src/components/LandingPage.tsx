@@ -1,14 +1,16 @@
 import React from 'react';
 import { Sparkles, Database, ArrowLeft, Bot, Zap } from 'lucide-react';
 import PricingSection from './PricingSection';
+import { LegalFooter, LegalPageType } from './LegalPage';
 
 interface LandingPageProps {
   onEnter: () => void;
+  onOpenLegal: (type: LegalPageType) => void;
   currentPlan: string;
   onPlanActivated: (planName: string) => void;
 }
 
-export default function LandingPage({ onEnter, currentPlan, onPlanActivated }: LandingPageProps) {
+export default function LandingPage({ onEnter, onOpenLegal, currentPlan, onPlanActivated }: LandingPageProps) {
   const scrollToPricing = () => {
     const el = document.getElementById('pricing-section');
     if (el) {
@@ -88,6 +90,8 @@ export default function LandingPage({ onEnter, currentPlan, onPlanActivated }: L
 
       {/* Pricing Section Component */}
       <PricingSection currentPlan={currentPlan} onPlanActivated={onPlanActivated} />
+
+      <LegalFooter onNavigate={onOpenLegal} />
     </div>
   );
 }
